@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
+/* Nếu bạn dùng Shadcn, thường sẽ cần plugin animate */
+/* @plugin "tailwindcss-animate"; */ 
+
+@theme {
+  /* Cấu hình Font mặc định là Sans-serif (Inter) */
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Font Merriweather cho headings */
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+
+  /* Định nghĩa các biến radius để dùng class rounded-lg, rounded-md */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  
+  /* Map màu từ CSS variables bên dưới vào Tailwind theme */
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+}
+
+/* BẢNG MÀU THƯƠNG HIỆU: SẦU RIÊNG CƯỜNG CƯỜNG
+  Style: Organic, Hiện đại, Sạch.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Màu nền: Kem nhẹ (Thay vì trắng tinh) -> #FDFBF7 */
+  --background: 40 33% 98%;
+  
+  /* Màu chữ chính: Xanh lá đậm (Lá già) -> #1A4D2E */
+  --foreground: 143 49% 20%;
+
+  /* Màu Card: Trắng pha kem cực nhẹ để nổi trên nền */
+  --card: 0 0% 100%;
+  --card-foreground: 143 49% 20%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 143 49% 20%;
+
+  /* PRIMARY: Xanh lá đậm (Thương hiệu) -> #1A4D2E */
+  --primary: 143 49% 20%;
+  --primary-foreground: 0 0% 100%; /* Chữ trắng trên nền xanh */
+
+  /* SECONDARY: Vàng Sầu Riêng (Cơm sầu) -> #FFB22C */
+  --secondary: 38 100% 59%; 
+  --secondary-foreground: 24 40% 22%; /* Chữ nâu đất trên nền vàng */
+
+  /* MUTED: Xám xanh nhẹ (Dùng cho text phụ) */
+  --muted: 140 10% 96%;
+  --muted-foreground: 143 10% 40%;
+
+  /* ACCENT: Màu đất Bazan (Dùng cho hover hoặc chi tiết nhỏ) -> #4F3422 */
+  --accent: 24 40% 22%;
+  --accent-foreground: 38 100% 59%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 143 20% 90%; /* Viền xanh rất nhạt */
+  --input: 143 20% 90%;
+  --ring: 143 49% 20%;
+
+  --radius: 0.75rem; /* Bo góc mềm mại hơn (12px) cho style organic */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark mode (Nếu bạn muốn hỗ trợ, tone màu trầm hơn) */
+.dark {
+  --background: 143 50% 5%;
+  --foreground: 40 33% 98%;
+
+  --card: 143 50% 8%;
+  --card-foreground: 40 33% 98%;
+
+  --popover: 143 50% 8%;
+  --popover-foreground: 40 33% 98%;
+
+  --primary: 143 49% 40%; /* Xanh sáng hơn chút cho nền tối */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 38 100% 59%;
+  --secondary-foreground: 24 40% 22%;
+
+  --muted: 143 30% 15%;
+  --muted-foreground: 143 10% 60%;
+
+  --accent: 143 30% 15%;
+  --accent-foreground: 40 33% 98%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 143 30% 15%;
+  --input: 143 30% 15%;
+  --ring: 143 49% 40%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .container {
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; 
+    padding-right: 1rem;
+    max-width: 1280px;   
+  }
 }
