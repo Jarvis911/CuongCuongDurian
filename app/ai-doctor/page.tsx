@@ -32,7 +32,7 @@ const scanStats = [
 
 const buttonVariants = {
     initial: { scale: 1 },
-    hover: { scale: 1.02, transition: { type: "spring", stiffness: 400, damping: 10 } },
+    hover: { scale: 1.02 },
     tap: { scale: 0.98 }
 };
 
@@ -280,8 +280,8 @@ export default function AIDoctorPage() {
                                                             <motion.div
                                                                 key={stat.label}
                                                                 className={`flex items-center gap-4 p-4 rounded-xl border transition-all duration-300 ${isActive
-                                                                        ? "bg-green-500/10 border-green-500/30"
-                                                                        : "bg-slate-800/50 border-slate-700"
+                                                                    ? "bg-green-500/10 border-green-500/30"
+                                                                    : "bg-slate-800/50 border-slate-700"
                                                                     }`}
                                                                 initial={{ opacity: 0, x: -20 }}
                                                                 animate={{

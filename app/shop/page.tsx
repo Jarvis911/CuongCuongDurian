@@ -12,7 +12,6 @@ import { products } from "@/src/data/products";
 const fadeInUp = {
     initial: { opacity: 0, y: 30 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.5 },
 };
 
 const staggerContainer = {
@@ -25,17 +24,13 @@ const staggerContainer = {
 
 const buttonVariants = {
     initial: { scale: 1 },
-    hover: { scale: 1.02, transition: { type: "spring", stiffness: 400, damping: 10 } },
+    hover: { scale: 1.02 },
     tap: { scale: 0.98 }
 };
 
 const imageHover = {
     rest: { y: 0, scale: 1 },
-    hover: {
-        y: -5,
-        scale: 1.02,
-        transition: { type: "spring", stiffness: 300, damping: 20 }
-    }
+    hover: { y: -5, scale: 1.02 }
 };
 
 // Durian-themed Unsplash images
@@ -163,12 +158,12 @@ export default function ShopPage() {
                                         {product.badge && (
                                             <Badge
                                                 className={`absolute top-4 left-4 shadow-lg backdrop-blur-md border-0 px-3 py-1 ${product.badge === "Bán chạy" || product.badge === "Best Seller"
-                                                        ? "bg-gradient-to-r from-red-500 to-orange-500 text-white"
-                                                        : product.badge === "Cao cấp"
-                                                            ? "bg-gradient-to-r from-amber-500 to-yellow-500 text-white"
-                                                            : product.badge === "Mới"
-                                                                ? "bg-gradient-to-r from-green-500 to-emerald-500 text-white"
-                                                                : "bg-white/90 text-secondary"
+                                                    ? "bg-gradient-to-r from-red-500 to-orange-500 text-white"
+                                                    : product.badge === "Cao cấp"
+                                                        ? "bg-gradient-to-r from-amber-500 to-yellow-500 text-white"
+                                                        : product.badge === "Mới"
+                                                            ? "bg-gradient-to-r from-green-500 to-emerald-500 text-white"
+                                                            : "bg-white/90 text-secondary"
                                                     }`}
                                             >
                                                 <Sparkles className="w-3 h-3 mr-1" />

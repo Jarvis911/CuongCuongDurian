@@ -17,7 +17,6 @@ const iconMap: { [key: string]: React.ElementType } = {
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: "easeOut" },
 };
 
 const staggerContainer = {
@@ -31,21 +30,14 @@ const staggerContainer = {
 // Magnetic button hover effect
 const buttonVariants = {
   initial: { scale: 1 },
-  hover: {
-    scale: 1.02,
-    transition: { type: "spring", stiffness: 400, damping: 10 }
-  },
+  hover: { scale: 1.02 },
   tap: { scale: 0.98 }
 };
 
 // Image hover effect
 const imageHover = {
   rest: { y: 0, scale: 1 },
-  hover: {
-    y: -8,
-    scale: 1.03,
-    transition: { type: "spring", stiffness: 300, damping: 20 }
-  }
+  hover: { y: -8, scale: 1.03 }
 };
 
 export default function HomePage() {

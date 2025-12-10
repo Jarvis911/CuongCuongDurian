@@ -16,16 +16,13 @@ interface WikiDetailPageProps {
 
 const buttonVariants = {
     initial: { scale: 1 },
-    hover: { scale: 1.02, transition: { type: "spring", stiffness: 400, damping: 10 } },
+    hover: { scale: 1.02 },
     tap: { scale: 0.98 }
 };
 
 const imageHover = {
     rest: { y: 0, scale: 1 },
-    hover: {
-        y: -5,
-        transition: { type: "spring", stiffness: 300, damping: 20 }
-    }
+    hover: { y: -5 }
 };
 
 export default function WikiDetailPage({ params }: WikiDetailPageProps) {

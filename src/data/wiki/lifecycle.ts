@@ -254,7 +254,7 @@ Stress nước + Paclobutrazol → Giảm Gibberellin → Tích lũy Cytokinin �
         method: "Hòa tan tưới quanh gốc",
       },
       {
-        type: "Stimulant",
+        type: "Foliar",
         name: "Paclobutrazol (Bonzi, Cultar)",
         dosage: "5-10g a.i./m đường kính tán",
         frequency: "1 lần duy nhất",
